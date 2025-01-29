@@ -1,0 +1,90 @@
+function generateTimeline() {
+            const container = document.getElementById('heatmap-container');
+            // Prevent duplicates
+            if (container.children.length > 0) return;
+            
+            container.innerHTML = '';
+            
+            const daysInYear = 365;
+            const today = new Date();
+            
+            // Loop through our data array
+            for (let i = 0; i < daysInYear; i++) {
+                const d = new Date();
+                d.setDate(today.getDate() - (daysInYear - 1 - i)); // Correct date calculation
+                
+                const intensity = timelineData[i] || 0;
+                
+                let colorClass = 'bg-gray-100';
+                if (intensity === 1) colorClass = 'bg-green-200';
+                if (intensity === 2) colorClass = 'bg-green-400';
+                if (intensity === 3) colorClass = 'bg-green-600';
+                if (intensity >= 4) colorClass = 'bg-green-800';
+
+                // Highlight today
+                let borderClass = '';
+                if (i === daysInYear - 1) borderClass = 'border-2 border-slate-300';
+
+                const sq = document.createElement('div');
+                sq.className = `w-3 h-3 rounded-[2px] ${colorClass} ${borderClass} hover:ring-2 hover:ring-slate-400 transition-all cursor-pointer`;
+                sq.title = d.toDateString();
+                
+                // Add unique ID to the last square (today) so we can update it
+                if (i === daysInYear - 1) sq.id = 'timeline-today';
+                
+                sq.onclick = () => showDailyDetails(d.toDateString(), intensity);
+                container.appendChild(sq);
+            }
+        }
+        
+        function updateTodayActivity() {
+            // Increase today's count in data
+            const idx = 364; // Last index
+            timelineData[idx] = (timelineData[idx] || 0) + 1;
+            
+            // Save to local storage
+            localStorage.setItem('lumen_timeline', JSON.stringify(timelineData));
+            
+            // Visual Update
+            const todaySq = document.getElementById('timeline-today');
+            if (todaySq) {
+                const intensity = timelineData[idx];
+                todaySq.classList.remove('bg-gray-100', 'bg-green-200', 'bg-green-400', 'bg-green-600', 'bg-green-800');
+                
+                if (intensity === 1) todaySq.classList.add('bg-green-200');
+                else if (intensity === 2) todaySq.classList.add('bg-green-400');
+                else if (intensity === 3) todaySq.classList.add('bg-green-600');
+                else if (intensity >= 4) todaySq.classList.add('bg-green-800');
+                
+                // Add a pulse effect to show update
+                todaySq.classList.add('scale-150', 'ring-4', 'ring-green-300');
+                setTimeout(() => todaySq.classList.remove('scale-150', 'ring-4', 'ring-green-300'), 500);
+            }
+            
+            // Show Toast
+            showToast("Health Data Recorded 📝");
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 right-4 bg-slate-800 text-white px-4 py-2 rounded-xl shadow-lg text-xs font-bold animate-pop-in z-[100] flex items-center gap-2';
+            toast.innerHTML = `<i class="fa-solid fa-check-circle text-green-400"></i> ${msg}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function showDailyDetails(dateStr, intensity) {
+            const emptyState = document.getElementById('timeline-detail-empty');
+            const contentState = document.getElementById('timeline-detail-content');
+            
+            emptyState.classList.add('hidden');
+            contentState.classList.remove('hidden');
+            
+            // Update Text
+            document.getElementById('detail-date').innerText = dateStr;
+            
+            // Re-trigger animation
+            contentState.classList.remove('animate-slide-up');
+            void contentState.offsetWidth;
+            contentState.classList.add('animate-slide-up');
+        }
