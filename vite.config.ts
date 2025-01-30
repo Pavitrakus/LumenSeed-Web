@@ -21,3 +21,4 @@ export default defineConfig({
 // updated binding
 // updated formatter
 // updated adapter
+// updated query
