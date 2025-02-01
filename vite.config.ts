@@ -22,3 +22,4 @@ export default defineConfig({
 // updated formatter
 // updated adapter
 // updated query
+// updated function
