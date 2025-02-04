@@ -75,3 +75,4 @@ export default defineConfig([
 // updated query
 // updated view
 // updated query
+// updated style
