@@ -77,3 +77,4 @@ export default defineConfig([
 // updated query
 // updated style
 // updated view
+// updated handler
