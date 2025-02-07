@@ -80,3 +80,4 @@ export default defineConfig([
 // updated handler
 // updated handler
 // updated binding
+// updated view
