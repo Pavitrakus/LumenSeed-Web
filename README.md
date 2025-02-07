@@ -79,3 +79,4 @@ export default defineConfig([
 // updated view
 // updated handler
 // updated handler
+// updated binding
