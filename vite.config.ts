@@ -38,3 +38,4 @@ export default defineConfig({
 // updated query
 // updated query
 // updated binding
+// updated binding
