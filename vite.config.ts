@@ -40,3 +40,4 @@ export default defineConfig({
 // updated binding
 // updated binding
 // updated logic
+// updated view
