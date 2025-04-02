@@ -59,3 +59,4 @@ export default defineConfig({
 // updated binding
 // updated function
 // updated logic
+// updated query
