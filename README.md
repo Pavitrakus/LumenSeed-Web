@@ -111,3 +111,4 @@ export default defineConfig([
 // updated state
 // updated function
 // updated variable
+// updated binding
