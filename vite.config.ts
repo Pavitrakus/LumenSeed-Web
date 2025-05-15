@@ -70,3 +70,4 @@ export default defineConfig({
 // updated state
 // updated query
 // updated view
+// updated handler
